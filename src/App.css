@@ -1,0 +1,489 @@
+/* =====================
+   IMPORT FONTS
+===================== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,500&family=Inter:wght@300;400;500&display=swap');
+
+/* =====================
+   ROOT VARIABLES
+===================== */
+:root {
+  --bg-main: #f5f1eb;
+  --bg-soft: #ede6dc;
+  --brown-dark: #4b3a2f;
+  --brown-mid: #7a5f4b;
+  --beige: #d8cbb8;
+  --accent: #a67c52;
+  --shadow-soft: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* =====================
+   GLOBAL RESET
+===================== */
+* {
+  margin: auto;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg-main);
+  font-family: 'Inter', sans-serif;
+  color: var(--brown-dark);
+}
+
+/* =====================
+   APP LAYOUT
+===================== */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.app {
+  animation: fadeSlide 0.6s ease both;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =====================
+   HERO
+===================== */
+.hero {
+  max-width: 900px;
+  margin: 4rem auto;
+  text-align: center;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  letter-spacing: 1px;
+}
+
+.hero p {
+  margin-top: 1rem;
+  font-style: italic;
+  color: var(--brown-mid);
+}
+
+.hero {
+  position: relative;
+  max-width: 100%;
+  margin: 0;
+  height: 80vh;
+  overflow: hidden;
+}
+
+.hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* text on top of image */
+.hero h1,
+.hero p {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  color: #fff;
+  text-align: center;
+}
+
+.hero h1 {
+  top: 40%;
+  font-size: 4rem;
+}
+
+.hero p {
+  top: 52%;
+  max-width: 600px;
+  font-style: italic;
+}
+
+/* dark overlay for readability */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+
+/* =====================
+   NAV LINKS
+===================== */
+.app > a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0.5rem 0.5rem;
+  padding: 1rem 2.5rem;
+
+  font-size: 1.1rem;
+  font-weight: 500;
+
+  border: 1px solid var(--beige);
+  border-radius: 999px;
+
+  background: transparent;
+  color: var(--brown-dark);
+
+  transition: all 0.3s ease;
+}
+
+.app > a:hover {
+   background-color: #b9aba0;
+}
+
+
+.app > a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.app > a:hover::after {
+  width: 100%;
+}
+
+.navbar {
+  width: 100%;
+  padding: 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(245, 241, 235, 0.85);
+  backdrop-filter: blur(10px);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--brown-dark);
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+
+/* =====================
+   MUSE GRID
+===================== */
+.muse-grid {
+  width: 100%;
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  padding-bottom: 6rem;
+}
+
+/* =====================
+   MUSE CARD
+===================== */
+.muse-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1000px;
+  margin: auto;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: #4b3a2f;
+}
+
+/* Muse Card Styling */
+.muse-card {
+  background-color: #f8f8f8; /* light background */
+  border: 1px solid #e0e0e0; /* subtle border slightly darker than bg */
+  border-radius: 8px; /* rounded corners for soft look */
+  padding: 16px;
+  transition: all 0.3s ease; /* smooth hover effect */
+
+}
+
+.muse-card a {
+  color: #333; /* normal link color */
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.muse-card:hover {
+  background-color: #f0f0f0; /* slightly darker bg on hover */
+  border-color: #d0d0d0; /* border darkens a bit on hover */
+}
+
+.muse-card:hover a {
+  color: #666; /* neutral color on hover instead of blue */
+}
+
+
+/* ALTERNATING LAYOUT */
+.muse-card:nth-child(even) {
+  direction: rtl;
+}
+
+.muse-card:nth-child(even) .muse-info {
+  direction: ltr;
+}
+
+/* =====================
+   IMAGE
+===================== */
+.image-wrapper {
+  width: 100%;
+  max-width: 480px;
+  margin: auto;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  width: 100%;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.muse-card:hover img {
+  transform: scale(1.05);
+}
+
+/* =====================
+   TEXT INFO
+===================== */
+.muse-info {
+  max-width: 420px;
+  margin: auto;
+}
+
+.muse-info p {
+  line-height: 1.8;
+  color: var(--brown-mid);
+}
+
+/* =====================
+   FOOTER DETAILS
+===================== */
+.footer {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer span {
+  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--beige);
+  border-radius: 999px;
+}
+
+/* CTA */
+.cta {
+  background: var(--brown-dark);
+  color: var(--bg-main);
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.cta:hover {
+  background: var(--accent);
+}
+
+/* =====================
+   ADD MUSE PAGE
+===================== */
+.add-muse {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.add-muse form {
+  background: var(--bg-soft);
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: var(--shadow-soft);
+  width: 400px;
+  margin: auto;
+}
+
+.add-muse h1 {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+}
+
+.add-muse input,
+.add-muse textarea {
+  padding: 0.8rem;
+  border: none;
+  background: #f5f1eb;
+  font-family: inherit;
+}
+
+.add-muse input,
+.add-muse textarea {
+  color: var(--brown-dark);
+}
+
+.add-muse button {
+  padding: 0.9rem;
+  background: var(--brown-dark);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.add-muse button:hover {
+  transform: translateY(-2px);
+  background: var(--accent);
+}
+
+/* =====================
+   DETAILS PAGE
+===================== */
+.muse-page {
+  min-height: 100vh;
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  padding: 4rem 0;
+}
+
+.muse-details {
+  text-align: center;
+  max-width: 600px;
+  margin: auto;
+}
+
+.muse-details h1 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 1rem;
+}
+
+.muse-details ul {
+  list-style: none;
+  margin-top: 2rem;
+}
+
+.muse-details li {
+  margin-bottom: 0.5rem;
+}
+
+/* =====================
+   ADMIN DELETE PAGE
+===================== */
+.admin-table {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.admin-table h1 + p {
+  margin-top: 0.5rem;
+  color: var(--brown-mid);
+  font-style: italic;
+}
+
+
+table {
+  background: var(--bg-soft);
+  padding: 2rem;
+  border-collapse: collapse;
+  box-shadow: var(--shadow-soft);
+  margin: auto;
+}
+
+th, td {
+  padding: 1rem;
+  text-align: center;
+}
+
+.delete-btn {
+  background: none;
+  border: 1px solid var(--brown-dark);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: var(--brown-dark);
+  color: var(--bg-main);
+}
+
+.site-footer {
+  width: 100%;
+  padding: 3rem 2rem;
+  background: linear-gradient(145deg, #f8f5ef, #ece0d5);
+  color: #4b3a2f;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  box-shadow: inset 0 0 15px rgba(255,255,255,0.3),
+              0 -4px 20px rgba(0,0,0,0.05);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  margin-top: 4rem;
+}
+
+.site-footer p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+}
+
+.site-footer p:hover {
+  opacity: 1;
+}
