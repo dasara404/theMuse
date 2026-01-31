@@ -150,16 +150,22 @@ body {
 
 .navbar {
   width: 100%;
-  padding: 1.5rem 3rem;
+  max-width: 1200px; /* keeps laptop clean */
+  margin: 0 auto;
+  padding: 1.2rem 1.5rem;
+
   display: flex;
   justify-content: space-between;
   align-items: center;
+
   position: sticky;
   top: 0;
   z-index: 100;
+
   background: rgba(245, 241, 235, 0.85);
   backdrop-filter: blur(10px);
 }
+
 
 .nav-links {
   display: flex;
@@ -444,6 +450,31 @@ th, td {
   color: var(--bg-main);
 }
 
+.admin-table {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 2rem 1rem;
+  width: 100%;
+}
+
+/* constrain content width */
+.admin-table > * {
+  max-width: 1000px;
+  width: 100%;
+}
+
+/* table wrapper behavior */
+.admin-table table {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  display: block; /* KEY: prevents screen overflow */
+  white-space: nowrap;
+}
+
 /* =====================
    SITE FOOTER
 ===================== */
@@ -531,4 +562,29 @@ th, td {
     height: auto;
   }
 
+}
+
+@media (max-width: 480px) {
+
+  .admin-table table {
+    font-size: 0.85rem;
+  }
+
+  th, td {
+    padding: 0.6rem;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .navbar {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .nav-links {
+    width: 100%;
+    align-items: center;
+  }
 }

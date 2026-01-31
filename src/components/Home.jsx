@@ -2,6 +2,8 @@ import { getDocs } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { museCollection } from "../firebase/firebase";
 import { Link } from "react-router"; 
+import muze1 from "../assets/muze1.png";
+
 
 function HomePage() {
   const [muses, setMuses] = useState([]);
@@ -39,7 +41,7 @@ function HomePage() {
 
       <main className="app">
         <header className="hero">
-          <img src="muze1.jfif" />
+          <img src={muze1} alt="The Muse hero" />
           <h1>The Muse</h1>
           <p>Where the brushstrokes of the past meet the pixels of the future.</p>
         </header>
